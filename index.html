@@ -138,6 +138,9 @@ dialog::backdrop{background:rgba(5,7,11,.72)}
 .stat .t{height:8px;border-radius:99px;background:var(--raise);overflow:hidden} .stat .t i{display:block;height:100%;background:var(--c);border-radius:99px}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .res{display:grid;gap:6px;max-height:48dvh;overflow:auto}
+.strip{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--raise)} .strip i{display:block}
+.ers{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))} @media (min-width:640px){.ers{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.er{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 12px;border-radius:10px;background:var(--raise);border-left:4px solid var(--c);font-size:13px} .er b{font-family:var(--display);font-size:18px} .er span{color:var(--c);font-weight:700;text-align:right}
 .file{position:relative;overflow:hidden} .file input{position:absolute;inset:0;opacity:0;cursor:pointer}
 </style>
 
@@ -366,17 +369,93 @@ const BEASTS=[
 ].map((b,i)=>({n:i+1,name:b[0],title:b[1],form:b[2],v:b[3],pow:b[4],hosts:b[5],blurb:b[6]}));
 const AKA=[['Pain (Nagato)','\u96f6','Right thumb','Konan','Leader. Speaks through six bodies.'],['Deidara','\u9752','Right index','Sasori, then Tobi','Recruited by force after losing to Itachi.'],['Konan','\u767d','Right middle','Pain','The only member Pain trusts.'],['Itachi Uchiha','\u6731','Right ring','Kisame','Joined to watch the group from inside.'],['Zetsu','\u4ea5','Right little','Works alone','Spy and recorder of every fight.'],['Orochimaru','\u7a7a','Left little','Sasori','Left after failing to take Itachi\u2019s body, and kept the ring.'],['Kisame Hoshigaki','\u5357','Left ring','Itachi','Carries the living sword Samehada.'],['Kakuzu','\u5317','Left middle','Hidan','Treasurer. Kills partners who annoy him.'],['Hidan','\u4e09','Left index','Kakuzu','The one partner Kakuzu cannot kill.'],['Sasori','\u7389','Left thumb','Deidara','His ring passes to Tobi.'],['Obito Uchiha','\u7389','Left thumb','Deidara','As Tobi, the masked man behind the whole plan.']];
 const NATIONS=[['Fire','Hidden Leaf','Konohagakure','Hokage',['Hashirama Senju','Tobirama Senju','Hiruzen Sarutobi','Minato Namikaze','Tsunade','Kakashi Hatake','Naruto Uzumaki','Shikamaru Nara'],'Founded when the Senju and Uchiha ended their war. The first village, and the model for the rest.'],['Wind','Hidden Sand','Sunagakure','Kazekage',['Ret\u014d','Shamon','Third Kazekage','Rasa','Gaara'],'A desert village short on money and manpower that leaned on puppets and its One-Tail host.'],['Water','Hidden Mist','Kirigakure','Mizukage',['Byakuren','Gengetsu H\u014dzuki','Third Mizukage','Yagura','Mei Terum\u012b','Ch\u014dj\u016br\u014d'],'Home of the Seven Swordsmen. Its graduation exam earned it the name Bloody Mist.'],['Lightning','Hidden Cloud','Kumogakure','Raikage',['A (First)','A (Second)','A (Third)','A (Fourth)','Darui'],'The strongest military of the five, and the only village to hold two beasts through the war.'],['Earth','Hidden Stone','Iwagakure','Tsuchikage',['Ishikawa','M\u016b','\u014cnoki','Kurotsuchi'],'A mountain village known for stubborn resolve and the Dust Release of its Tsuchikage.']].map(n=>({el:n[0],village:n[1],jp:n[2],title:n[3],kage:n[4],blurb:n[5]}));
-const EVENTS=[['Origins','Kaguya is sealed','Naruto ch. 670\u2013671','Hagoromo and Hamura seal their mother and the Ten-Tails. Its husk becomes the moon.'],['Origins','Nine beasts receive names','Naruto ch. 467, 572','Near death, Hagoromo divides the Ten-Tails\u2019 chakra into nine beasts.'],['Warring States','Two boys meet at a river','Naruto ch. 622\u2013624','Hashirama and Madara skip stones together before learning their clans are at war.'],['Warring States','The Leaf is founded','Naruto ch. 624\u2013625','Senju and Uchiha make peace and build a village. Hashirama becomes the First Hokage.'],['Warring States','The first Valley of the End','Naruto ch. 626','Madara returns with the Nine-Tails under his control and falls to Hashirama.'],['Before Team 7','Kannabi Bridge','Naruto ch. 239\u2013244','Obito is crushed saving Kakashi and gives him his left eye. He survives, unseen.'],['Before Team 7','The Nine-Tails attack','Naruto ch. 500\u2013504','A masked man frees Kurama. Minato and Kushina die sealing it inside their newborn son.'],['Before Team 7','The Uchiha massacre','Naruto ch. 399\u2013401','Itachi kills his clan to prevent a coup and spares only his brother.'],['Part I','Team 7 and the Land of Waves','Naruto ch. 1\u201333','Naruto, Sasuke and Sakura graduate under Kakashi and meet Zabuza and Haku on a bridge.'],['Part I','The Ch\u016bnin Exams and the invasion','Naruto ch. 34\u2013138','Orochimaru marks Sasuke, then attacks the Leaf with the Sand. Hiruzen dies sealing his arms.'],['Part I','Sasuke leaves the village','Naruto ch. 172\u2013238','A rescue team fails to bring him back. Naruto loses to him at the Valley of the End.'],['Shippuden','Rescuing the Kazekage','Naruto ch. 245\u2013281','The Akatsuki take Shukaku from Gaara. Chiyo gives her life to bring him back.'],['Shippuden','Jiraiya falls in the Rain','Naruto ch. 370\u2013383','Jiraiya finds his old students leading the Akatsuki and dies sending a coded message home.'],['Shippuden','The brothers\u2019 last fight','Naruto ch. 384\u2013402','Sasuke gets the fight he wanted, then learns why Itachi did it.'],['Shippuden','Pain levels the Leaf','Naruto ch. 419\u2013449','Naruto returns as a sage, defeats the six Paths, and talks Nagato into undoing the deaths.'],['Shippuden','The Five Kage Summit','Naruto ch. 450\u2013483','Sasuke attacks the summit, Danz\u014d flees, and the masked man declares war.'],['Fourth war','The Ten-Tails returns','Naruto ch. 594\u2013663','Obito and Madara revive the beast. Each in turn becomes its host.'],['Fourth war','Kaguya is sealed again','Naruto ch. 679\u2013691','Team 7 fights together for the first time in years and seals the first chakra user.'],['Fourth war','The last Valley of the End','Naruto ch. 693\u2013699','Naruto and Sasuke each lose an arm and finally stop.'],['After the war','Naruto becomes Seventh Hokage','Naruto ch. 700','Years of peace. The old teams have children of their own.'],['Boruto','Momoshiki at the Ch\u016bnin Exams','Boruto ch. 1\u201310','Boruto is caught cheating, then helps destroy an \u014ctsutsuki and is branded with Karma.'],['Boruto','Two Blue Vortex','Boruto ch. 79\u201380; TBV ch. 1','A wish rewrites everyone\u2019s memories and makes Boruto the traitor. He returns three years later.']].map(e=>({era:e[0],t:e[1],ref:e[2],d:e[3]}));
+const EVENTS=[
+['Origins','Kaguya is sealed','Naruto ch. 670–671','Hagoromo and Hamura seal their mother and the Ten-Tails. Its husk becomes the moon.'],
+['Origins','Nine beasts receive names','Naruto ch. 467, 572','Near death, Hagoromo divides the Ten-Tails’ chakra into nine beasts.'],
+['Origins','Indra and Asura part ways','Naruto ch. 670–671','Hagoromo passes over his gifted elder son and names Asura his heir. Their quarrel repeats through later lives.'],
+['Warring States','Two boys meet at a river','Naruto ch. 622–624','Hashirama and Madara skip stones together before learning their clans are at war.'],
+['Warring States','The Leaf is founded','Naruto ch. 624–625','Senju and Uchiha make peace and build a village. Hashirama becomes the First Hokage.'],
+['Warring States','The first Five Kage Summit','Naruto ch. 648','Hashirama shares the tailed beasts among the new villages to keep the peace.'],
+['Warring States','The first Valley of the End','Naruto ch. 626','Madara returns with the Nine-Tails under his control and falls to Hashirama.'],
+['Shinobi wars','Tobirama chooses a successor','Naruto ch. 481','Cornered by Cloud assassins, the Second Hokage names Hiruzen the Third and stays behind as the decoy.'],
+['Shinobi wars','Three orphans in the Rain','Naruto ch. 372–373','Jiraiya stays behind to teach Yahiko, Konan and Nagato. They go on to found the Akatsuki.'],
+['Shinobi wars','Kannabi Bridge','Naruto ch. 239–244','Obito is crushed saving Kakashi and gives him his left eye. He survives, unseen.'],
+['Before Team 7','The Nine-Tails attack','Naruto ch. 500–504','A masked man frees Kurama. Minato and Kushina die sealing it inside their newborn son.'],
+['Before Team 7','The Uchiha massacre','Naruto ch. 399–401','Itachi kills his clan to prevent a coup and spares only his brother.'],
+['Part I','Team 7 and the Land of Waves','Naruto ch. 1–33','Naruto, Sasuke and Sakura graduate under Kakashi and meet Zabuza and Haku on a bridge.'],
+['Part I','The Chūnin Exams and the invasion','Naruto ch. 34–138','Orochimaru marks Sasuke, then attacks the Leaf with the Sand. Hiruzen dies sealing his arms.'],
+['Part I','The search for Tsunade','Naruto ch. 139–171','Jiraiya and Naruto bring Tsunade home as Fifth Hokage. Naruto learns the Rasengan on the road.'],
+['Part I','Sasuke leaves the village','Naruto ch. 172–238','A rescue team fails to bring him back. Naruto loses to him at the Valley of the End.'],
+['Shippuden','Rescuing the Kazekage','Naruto ch. 245–281','The Akatsuki take Shukaku from Gaara. Chiyo gives her life to bring him back.'],
+['Shippuden','Hidan and Kakuzu','Naruto ch. 311–342','Asuma is killed. Shikamaru buries Hidan, and Naruto’s new Rasenshuriken finishes Kakuzu.'],
+['Shippuden','Jiraiya falls in the Rain','Naruto ch. 370–383','Jiraiya finds his old students leading the Akatsuki and dies sending a coded message home.'],
+['Shippuden','The brothers’ last fight','Naruto ch. 384–402','Sasuke gets the fight he wanted, then learns why Itachi did it.'],
+['Shippuden','Pain levels the Leaf','Naruto ch. 419–449','Naruto returns as a sage, defeats the six Paths, and talks Nagato into undoing the deaths.'],
+['Shippuden','The Five Kage Summit','Naruto ch. 450–483','Sasuke attacks the summit, Danzō flees, and the masked man declares war.'],
+['Fourth war','The alliance marches','Naruto ch. 515–559','Five villages fight as one army against reanimated legends and an army of white Zetsu.'],
+['Fourth war','Itachi ends the reanimation','Naruto ch. 577–592','The brothers fight side by side against Kabuto, and Itachi says goodbye properly.'],
+['Fourth war','The Ten-Tails returns','Naruto ch. 594–663','Obito and Madara revive the beast. Each in turn becomes its host.'],
+['Fourth war','Kaguya is sealed again','Naruto ch. 679–691','Team 7 fights together for the first time in years and seals the first chakra user.'],
+['Fourth war','The last Valley of the End','Naruto ch. 693–699','Naruto and Sasuke each lose an arm and finally stop.'],
+['After the war','The moon falls','The Last: Naruto the Movie','Toneri Ōtsutsuki tries to drop the moon on the world. Naruto and Hinata stop him.'],
+['After the war','Naruto becomes Seventh Hokage','Naruto ch. 700','Years of peace. The old teams have children of their own.'],
+['Boruto','Momoshiki at the Chūnin Exams','Boruto ch. 1–10','Boruto is caught cheating, then helps destroy an Ōtsutsuki and is branded with Karma.'],
+['Boruto','Kawaki arrives','Boruto ch. 24 onward','A boy raised as a vessel by Kara is taken in by Naruto’s family.'],
+['Boruto','Isshiki falls','Boruto ch. 46–55','Kurama gives its life for Baryon Mode, and Sasuke loses his Rinnegan.'],
+['Boruto','Two Blue Vortex','Boruto ch. 79–80; TBV ch. 1','A wish rewrites everyone’s memories and makes Boruto the traitor. He returns three years later.']
+].map(e=>({era:e[0],t:e[1],ref:e[2],d:e[3]}));
 const ERAS=[...new Set(EVENTS.map(e=>e.era))];
+
+// Episode types follow animefillerlist.com
+const EPS={
+naruto:['Naruto',220,{canon:'1-6,8,10-13,17,22,25,31-36,42,48,50-51,61-62,64-65,67-68,73,75-82,84-96,107-111,115-125,128-129,132-135',mixed:'7,9,14-16,18-21,23-24,27-30,37-41,43-47,49,52-60,63,66,69-72,74,83,98-100,112-114,126-127,130-131,141-142,220',filler:'26,97,101-106,136-140,143-219'}],
+shippuden:['Naruto Shippuden',500,{canon:'20-23,26-27,29-44,46-48,51-53,55,72-88,114,116-126,129-143,152-169,172-175,197-212,214-222,243-253,255-256,261-270,272-278,282-283,297-302,321-323,325-326,329,332-337,339-345,363-375,378-384,387,391-393,414,418,420-421,424-425,459,463,470,473-477,484-500',mixed:'1-19,24-25,45,49-50,54,56,89-90,113,115,127-128,213,254,296,324,327-328,330-331,338,346,362,385-386,415,419,426,451-458,460-462,469,471-472,478-479',filler:'57-71,91-112,144-151,170-171,176-196,223-242,257-260,271,279-281,284-295,303-320,347-361,376-377,388-390,394-413,416-417,422-423,427-450,464-468,480-483',anime:'28'}],
+boruto:['Boruto',293,{canon:'19-23,39,53-58,61-66,106-111,148-151,181-189,193-208,212-220,282-293',mixed:'1,18,24,59,93-95,127,157,192,210-211',filler:'16-17,40-41,48-50,67-69,96-97,112-119,138-140,152-154,156,256',anime:'2-15,25-38,42-47,51-52,60,70-92,98-105,120-126,128-137,141-147,155,158-180,190-191,209,221-255,257-281'}]};
+const ETYPE={canon:['Story canon','#58c7b5','Adapts the manga. Watch.'],mixed:['Mixed','#e6bb62','Part manga, part original. Worth watching.'],anime:['Anime canon','#8fb4f0','Original to the anime but part of its main story.'],filler:['Filler','#ef6b6b','Original side story. Safe to skip.']};
+const epCache={};
+function epRanges(k){if(epCache[k])return epCache[k];const out=[];for(const t in EPS[k][2])for(const r of EPS[k][2][t].split(',')){const [a,b]=r.split('-').map(Number);out.push({a,b:b||a,t})}return epCache[k]=out.sort((x,y)=>x.a-y.a)}
+const epCount=(k,t)=>epRanges(k).filter(r=>!t||r.t===t).reduce((n,r)=>n+r.b-r.a+1,0);
+function epInfo(){const k=S.show,n=parseInt(S.epq,10);if(!S.epq)return 'Type an episode number to see whether it is canon or filler.';
+ if(!(n>=1&&n<=EPS[k][1]))return EPS[k][0]+' runs from episode 1 to '+EPS[k][1]+'.';
+ const r=epRanges(k).find(r=>n>=r.a&&n<=r.b);return EPS[k][0]+' episode '+n+': '+ETYPE[r.t][0]+'. '+ETYPE[r.t][2]}
+
+const EYES=[
+['Sharingan','Uchiha clan','Copies techniques, reads movement and casts genjutsu. It matures from one tomoe to three.','Sasuke, Itachi, Kakashi (transplanted), Sarada'],
+['Mangekyō Sharingan','Uchiha clan','Awakened by the trauma of losing someone close. Each user gains their own techniques, such as Amaterasu, Tsukuyomi, Kamui and Susanoo, and pays for them with failing sight.','Itachi, Sasuke, Obito, Kakashi, Shisui, Madara'],
+['Eternal Mangekyō Sharingan','Uchiha clan','Made by transplanting the Mangekyō of a close relative. The blindness stops and the powers remain.','Madara (from Izuna), Sasuke (from Itachi)'],
+['Rinnegan','Sage of Six Paths','Grants the Six Paths techniques and all five chakra natures. It appears when the chakra of Indra and Asura are combined.','Hagoromo, Madara, Nagato (transplanted), Obito (transplanted), Sasuke'],
+['Rinne Sharingan','Ōtsutsuki','A third eye on the forehead tied to the Ten-Tails. Casts the Infinite Tsukuyomi.','Kaguya, Madara as Ten-Tails host'],
+['Byakugan','Hyūga and Ōtsutsuki clans','Near 360-degree vision, sight through objects and a view of the chakra network. The basis of the Gentle Fist.','Hinata, Neji, Hiashi, Hanabi, Ao (transplanted), Kaguya'],
+['Tenseigan','Ōtsutsuki','Formed when Ōtsutsuki chakra is combined with a Byakugan. Controls attraction and repulsion and grants its own chakra mode.','Hamura, Toneri (The Last)'],
+['Jōgan','Unknown','Boruto’s right eye. Sees chakra and the barriers between dimensions. Named in the anime; little is confirmed.','Boruto'],
+['Ketsuryūgan','Chinoike clan (anime only)','Controls blood and iron-rich liquids and casts genjutsu.','Chino'],
+['Senrigan','Eida','A clairvoyance that shows events anywhere in the present, and the past back to her own birth.','Eida']];
+const MARKS=[
+['Eight Trigrams Seal','Minato’s seal on Naruto','Holds the Nine-Tails inside Naruto while letting a little of its chakra leak through.'],
+['Reaper Death Seal','Uzumaki clan technique','Summons a death god to seal a soul, at the cost of the user’s own. Used by Minato and by Hiruzen.'],
+['Cursed Seal of Heaven','Orochimaru','A bite mark that feeds the bearer power and erodes their will. Carried by Sasuke and Anko.'],
+['Strength of a Hundred Seal','Tsunade','A diamond on the forehead that stores chakra for years, then releases it for healing and strength. Also mastered by Sakura.'],
+['Caged Bird Seal','Hyūga main house','Branded on branch-house members. It can punish them and seals the Byakugan when they die.'],
+['Karma','Ōtsutsuki','A compressed backup of an Ōtsutsuki that slowly overwrites its vessel. Carried by Boruto and Kawaki.']];
+const NATURES=[['Fire','Wind','Water'],['Wind','Lightning','Fire'],['Lightning','Earth','Wind'],['Earth','Water','Lightning'],['Water','Fire','Earth']];
+const COMBOS=[['Wood','Earth + Water','Hashirama, Yamato'],['Ice','Wind + Water','Haku'],['Lava','Fire + Earth','Mei, Rōshi, Kurotsuchi'],['Boil','Fire + Water','Mei, Han'],['Storm','Lightning + Water','Darui'],['Magnet','Wind + Earth','Gaara, Rasa, the Third Kazekage'],['Scorch','Fire + Wind','Pakura'],['Explosion','Earth + Lightning','Deidara, Gari'],['Dust','Earth + Wind + Fire','Mū, Ōnoki']];
+const GATES=[['Gate of Opening','Removes the brain’s limit on the muscles.'],['Gate of Healing','Restores energy and lets the body recover on the spot.'],['Gate of Life','The skin turns red as blood flow surges.'],['Gate of Pain','More speed and power. Muscle starts to tear.'],['Gate of Limit','A further jump in strength.'],['Gate of View','Opens the way to the Morning Peacock.'],['Gate of Wonder','Blue vapour pours off the body. Needed for the Daytime Tiger.'],['Gate of Death','Red steam and power beyond the Kage. The price is the user’s life.']];
+const LANDS=[['Rain','Amegakure','Battleground of the great wars and birthplace of the Akatsuki.'],['Sound','Otogakure','Founded by Orochimaru in the Land of Rice Fields as cover for his experiments.'],['Waterfall','Takigakure','Small village that held the Seven-Tails. Kakuzu’s home.'],['Grass','Kusagakure','Site of Kannabi Bridge.'],['Hot Water','Yugakure','Gave up its shinobi ways for tourism. Hidan’s home.'],['Iron','No hidden village','Neutral land guarded by samurai. Host of the Five Kage Summit.'],['Frost','Shimogakure','Small land between Fire and Lightning.'],['Waves','No hidden village','Poor island nation where Team 7 fought Zabuza. Its bridge carries Naruto’s name.'],['Tea','No hidden village','Peaceful land south of Fire, seen in the anime.'],['Rivers','Tanigakure','Lies between Fire and Wind. The Akatsuki extracted Shukaku in a cave here.'],['Whirlpools','Uzushiogakure','Home of the Uzumaki clan, destroyed because its sealing techniques were feared.'],['Snow','Yukigakure','Setting of the first film.'],['Redaku','No hidden village','Remote land with an astronomy institute, visited in Sasuke Retsuden.']];
+const BOOKS=[
+['Manga',[['Naruto','72 volumes · chapters 1–700 · 1999–2014 · Masashi Kishimoto'],['Naruto: The Seventh Hokage and the Scarlet Spring','1 volume · 2015 · Sarada’s search for her father'],['Boruto: Naruto Next Generations','20 volumes · chapters 1–80 · 2016–2023'],['Boruto: Two Blue Vortex','Ongoing since 2023 · picks up three years later'],['Naruto: The Whorl Within the Spiral','One-shot · 2023 · Minato and the making of the Rasengan'],['Naruto: Sasuke’s Story — The Uchiha and the Heavenly Stardust','Manga version of Sasuke Retsuden'],['Naruto: Konoha’s Story — The Steam Ninja Scrolls','Manga version of Konoha Shinden']]],
+['Light novels',[['Kakashi Hiden: Lightning in the Icy Sky','Hiden series · 2015'],['Shikamaru Hiden: A Cloud Drifting in Silent Darkness','Hiden series · 2015'],['Sakura Hiden: Thoughts of Love, Riding Upon a Spring Breeze','Hiden series · 2015'],['Konoha Hiden: The Perfect Day for a Wedding','Hiden series · 2015'],['Gaara Hiden: A Sandstorm Mirage','Hiden series · 2015'],['Akatsuki Hiden: Evil Flowers in Full Bloom','Hiden series · 2015'],['Itachi Shinden: Book of Bright Light','Shinden series · 2015'],['Itachi Shinden: Book of Dark Night','Shinden series · 2015'],['Sasuke Shinden: Book of Sunrise','Shinden series · 2015'],['Konoha Shinden: Steam Ninja Scrolls','Shinden series · 2016'],['Naruto Shinden: Parent and Child Day','Shinden series · 2018'],['Sasuke Shinden: The Teacher’s Star Pupil','Shinden series · 2018'],['Shikamaru Shinden: A Cloud Dancing in Forlorn Falling Petals','Shinden series · 2018'],['Kakashi Retsuden: The Sixth Hokage and the Failed Prince','Retsuden series · 2019'],['Sasuke Retsuden: The Uchiha Descendants and the Heavenly Stardust','Retsuden series · 2019'],['Naruto Retsuden: Naruto Uzumaki and the Spiral Destiny','Retsuden series · 2019']]],
+['Databooks',[['Rin no Sho','First databook · 2002'],['Tō no Sho','Second databook · 2005'],['Sha no Sho','Third databook · 2008 · source of most skill numbers in the simulator'],['Jin no Sho','Fourth databook · 2014 · no skill numbers']]]];
+const GAMES=[[2023,'Naruto x Boruto: Ultimate Ninja Storm Connections','PS5 · PS4 · Switch · Xbox · PC'],[2018,'Naruto to Boruto: Shinobi Striker','PS4 · Xbox One · PC'],[2017,'Naruto x Boruto: Ninja Voltage','iOS · Android'],[2017,'Ultimate Ninja Storm Trilogy and Legacy','PS4 · Xbox One · PC'],[2017,'Ultimate Ninja Storm 4: Road to Boruto','PS4 · Xbox One · PC'],[2016,'Ultimate Ninja Blazing','iOS · Android'],[2016,'Ultimate Ninja Storm 4','PS4 · Xbox One · PC'],[2014,'Ultimate Ninja Storm Revolution','PS3 · Xbox 360 · PC'],[2013,'Ultimate Ninja Storm 3','PS3 · Xbox 360'],[2012,'Ultimate Ninja Storm Generations','PS3 · Xbox 360'],[2011,'Ultimate Ninja Impact','PSP'],[2010,'Ultimate Ninja Storm 2','PS3 · Xbox 360'],[2008,'Ultimate Ninja Storm','PS3'],[2008,'Naruto: The Broken Bond','Xbox 360'],[2007,'Naruto: Rise of a Ninja','Xbox 360'],[2007,'Clash of Ninja Revolution','Wii'],[2005,'Naruto: Uzumaki Chronicles','PS2'],[2003,'Naruto: Clash of Ninja','GameCube'],[2003,'Naruto: Ultimate Ninja','PS2']];
 
 const SC={balanced:['Balanced',[18,16,8,14,12,14,10,8]],close:['Close quarters',[6,28,2,10,22,18,10,4]],range:['Long range',[30,4,12,16,4,10,8,16]],long:['War of attrition',[14,12,6,10,12,10,30,6]]};
 const VIEWS={battle:['Battle <em>simulator</em>','Pick fighters from any universe, build teams or a free-for-all, and run 10,000 fights.'],
 fighters:['Fighter <em>roster</em>','Shinobi, heroes, warriors and animals. Every character includes a portrait; tap any card to inspect stats or upload a photo.'],
 create:['Create a <em>fighter</em>','Add anyone the roster is missing and rate them yourself.'],
-archive:['Shinobi <em>archive</em>','Tailed beasts, the Akatsuki, the great nations and the story timeline.']};
+archive:['Shinobi <em>archive</em>','Beasts, Akatsuki, nations, eyes, chakra, episodes, books, games and the story timeline.']};
 const TW=2.4,SIG=1.5,N=10000,MAXT=4,MAXF=8;
+const ARCH=[['beasts','Tailed beasts'],['akatsuki','Akatsuki'],['nations','Nations'],['eyes','Eyes & seals'],['chakra','Chakra'],['episodes','Episodes'],['books','Books'],['games','Games'],['timeline','Timeline']];
 
-let S={view:'battle',mode:'team',A:['naruto'],B:['sasuke'],F:['itachi','spidey','samurai','tiger'],sc:'balanced',flat:false,q:'',uni:'',tier:'',sort:'default',arch:'beasts',beast:0,nation:0,era:'',draft:{name:'',from:'',tier:1,s:[2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5]}};
+let S={view:'battle',mode:'team',A:['naruto'],B:['sasuke'],F:['itachi','spidey','samurai','tiger'],sc:'balanced',flat:false,q:'',uni:'',tier:'',sort:'default',arch:'beasts',beast:0,nation:0,era:'',show:'naruto',epf:'',epq:'',draft:{name:'',from:'',tier:1,s:[2.5,2.5,2.5,2.5,2.5,2.5,2.5,2.5]}};
 const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
 let custom=load('sa-custom',[]).filter(c=>c&&c.id&&Array.isArray(c.s)&&c.s.length===8);
@@ -443,7 +522,7 @@ ${ST.map((s,i)=>`<label>${s}<span class="sl"><input type="range" id="cs${i}" min
 <button class="btn go" type="submit">Save fighter</button>
 <p class="sm mute">Saved on this device only. Open the fighter afterwards to add a photo.</p></form>
 ${custom.length?`<section class="panel"><h3 class="k">Your fighters</h3><div class="list">${custom.map(f=>`<button class="row" type="button" data-char="${f.id}">${av(f,44)}<span>${esc(f.name)}<small>${esc(f.group)} · total ${total(f)}</small></span></button>`).join('')}</div></section>`:''}`},
-archive(){const tabs=[['beasts','Tailed beasts'],['akatsuki','Akatsuki'],['nations','Nations'],['timeline','Timeline']];
+archive(){const tabs=ARCH;
  const link=n=>{const f=BASE.find(f=>f.name===n);return f?`data-char="${f.id}"`:''};
  const item=(n,i,sub)=>{const l=link(n),inner=`<span class="i num">${i}</span><span>${esc(n)}${sub?`<small>${esc(sub)}</small>`:''}${l?'<small>Open fighter file</small>':''}</span>`;return `<li>${l?`<button class="row" type="button" ${l}>${inner}</button>`:`<div class="row">${inner}</div>`}</li>`};
  let body='';
@@ -458,6 +537,24 @@ archive(){const tabs=[['beasts','Tailed beasts'],['akatsuki','Akatsuki'],['natio
 <div class="count"><span>${ev.length} of ${EVENTS.length} events</span><span>Tap to expand</span></div>
 <div class="tl">${ev.map(e=>`<details><summary><span class="era">${e.era} · ${esc(e.ref)}</span><strong>${esc(e.t)}</strong></summary><div class="body"><p>${esc(e.d)}</p></div></details>`).join('')}</div>
 <p class="sm mute">Written from memory. Chapter references are approximate.</p>`}
+ if(S.arch==='nations')body+=`<section class="panel"><h3 class="k">Thirteen other lands</h3><ul class="list">${LANDS.map(l=>`<li><div class="row"><span><strong>Land of ${esc(l[0])}</strong><small>${esc(l[1])}</small><small>${esc(l[2])}</small></span></div></li>`).join('')}</ul></section>`;
+ if(S.arch==='eyes')body=`<section class="panel"><h3 class="k">Eye powers</h3><ul class="list">${EYES.map(e=>{return `<li><div class="row"><span><strong>${esc(e[0])}</strong><small>${esc(e[1])}</small><small style="color:var(--paper)">${esc(e[2])}</small><small>Seen with: ${esc(e[3])}</small></span></div></li>`}).join('')}</ul></section>
+<section class="panel"><h3 class="k">Marks and seals</h3><ul class="list">${MARKS.map(m=>`<li><div class="row"><span><strong>${esc(m[0])}</strong><small>${esc(m[1])}</small><small style="color:var(--paper)">${esc(m[2])}</small></span></div></li>`).join('')}</ul></section>`;
+ if(S.arch==='chakra')body=`<section class="panel"><h3 class="k">The five natures</h3><p class="sm">Each nature beats one and loses to another, in a ring.</p><div class="scroll"><table><thead><tr><th>Nature</th><th>Strong against</th><th>Weak against</th></tr></thead><tbody>${NATURES.map(n=>`<tr><td>${n[0]}</td><td>${n[1]}</td><td>${n[2]}</td></tr>`).join('')}</tbody></table></div>
+<p class="sm">Yin shapes chakra from spirit and imagination. Yang gives it life from the body. Medical techniques, shadows and illusions draw on them.</p></section>
+<section class="panel"><h3 class="k">Combined natures</h3><div class="scroll"><table><thead><tr><th>Release</th><th>Made from</th><th>Known users</th></tr></thead><tbody>${COMBOS.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td style="white-space:normal;min-width:150px">${esc(c[2])}</td></tr>`).join('')}</tbody></table></div></section>
+<section class="panel"><h3 class="k">The Eight Gates</h3><p class="sm">Eight limiters along the chakra network. Opening them trades the body for power.</p><ol class="list">${GATES.map((g,i)=>`<li><div class="row"><span class="i num">${i+1}</span><span>${g[0]}<small>${esc(g[1])}</small></span></div></li>`).join('')}</ol></section>
+<section class="panel"><h3 class="k">Chakra network</h3><p class="sm">Chakra flows through a system of pathways with 361 release points called tenketsu. The Byakugan can see them, and the Gentle Fist strikes them to shut chakra off.</p></section>`;
+ if(S.arch==='episodes'){const k=S.show,all=epRanges(k),tot=EPS[k][1],list=all.filter(r=>!S.epf||r.t===S.epf);
+  body=`<div class="rail" role="group" aria-label="Choose a series">${Object.entries(EPS).map(([id,e])=>`<button type="button" data-show="${id}" aria-pressed="${id===k}">${e[0]} · <span class="num">${e[1]}</span></button>`).join('')}</div>
+<section class="panel"><h3 class="k">Find an episode</h3><input class="field" id="epq" type="number" inputmode="numeric" min="1" max="${tot}" placeholder="Episode number, 1 to ${tot}" value="${esc(S.epq)}" aria-label="Episode number"><p id="epOut" class="sm">${esc(epInfo())}</p></section>
+<section class="panel"><h3 class="k">Watch guide</h3><div class="strip" role="img" aria-label="Episode types across the series">${all.map(r=>`<i style="flex:${r.b-r.a+1};background:${ETYPE[r.t][1]}"></i>`).join('')}</div>
+<div class="rail" role="group" aria-label="Filter by type"><button type="button" data-epf="" aria-pressed="${!S.epf}">All · <span class="num">${tot}</span></button>${Object.entries(ETYPE).filter(([t])=>epCount(k,t)).map(([t,v])=>`<button type="button" data-epf="${t}" aria-pressed="${S.epf===t}">${v[0]} · <span class="num">${epCount(k,t)}</span></button>`).join('')}</div>
+<p class="sm mute">${S.epf?esc(ETYPE[S.epf][2]):'Skipping filler leaves '+(tot-epCount(k,'filler'))+' of '+tot+' episodes.'}</p>
+<div class="ers">${list.map(r=>`<div class="er" style="--c:${ETYPE[r.t][1]}"><b class="num">${r.a}${r.b>r.a?'–'+r.b:''}</b><span>${ETYPE[r.t][0]}</span></div>`).join('')}</div>
+<p class="sm mute">Episode types follow <a href="https://www.animefillerlist.com/shows/${k==='naruto'?'naruto':k==='shippuden'?'naruto-shippuden':'boruto-naruto-next-generations'}">animefillerlist.com</a>.</p></section>`}
+ if(S.arch==='books')body=BOOKS.map(g=>`<section class="panel"><h3 class="k">${g[0]} · <span class="num">${g[1].length}</span></h3><ul class="list">${g[1].map(b=>`<li><div class="row"><span><strong>${esc(b[0])}</strong><small>${esc(b[1])}</small></span></div></li>`).join('')}</ul></section>`).join('')+'<p class="sm mute">Written from memory. Check dates and titles before relying on them.</p>';
+ if(S.arch==='games')body=`<section class="panel"><h3 class="k">Main releases, newest first · <span class="num">${GAMES.length}</span></h3><ul class="list">${GAMES.map(g=>`<li><div class="row"><span class="i num" style="min-width:48px">${g[0]}</span><span><strong>${esc(g[1])}</strong><small>${esc(g[2])}</small></span></div></li>`).join('')}</ul></section><p class="sm mute">A selection of the main console and mobile games, not the full catalogue. Years are first release and written from memory.</p>`;
  return `<div class="rail" role="group" aria-label="Archive section">${tabs.map(([k,l])=>`<button type="button" data-arch="${k}" aria-pressed="${S.arch===k}">${l}</button>`).join('')}</div>${body}`}
 };
 
@@ -558,12 +655,15 @@ document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t
  if(d.beast!==undefined){S.beast=+d.beast;render();return}
  if(d.nation!==undefined){S.nation=+d.nation;render();return}
  if(d.era!==undefined){S.era=d.era;render();return}
+ if(d.show){S.show=d.show;S.epf='';S.epq='';render();return}
+ if(d.epf!==undefined){S.epf=d.epf;render();return}
  if(t.id==='run'){runBattle();return}
  if(t.id==='shuffle'){const p=[...ALL].sort(()=>Math.random()-.5).map(f=>f.id);if(S.mode==='team'){const n=Math.max(1,S.A.length),m=Math.max(1,S.B.length);S.A=p.slice(0,n);S.B=p.slice(n,n+m)}else S.F=p.slice(0,Math.max(2,S.F.length));render();return}
  if(t.id==='clear'){S.q='';S.uni='';S.tier='';render()}});
 document.addEventListener('input',e=>{const t=e.target;
  if(t.id==='q'){S.q=t.value;drawGrid()}
  if(t.id==='pickQ')pickDraw();
+ if(t.id==='epq'){S.epq=t.value;$('epOut').textContent=epInfo()}
  if(t.id==='cname')S.draft.name=t.value; if(t.id==='cfrom')S.draft.from=t.value;
  if(/^cs\d$/.test(t.id)){const i=+t.id[2];S.draft.s[i]=+t.value;$('co'+i).textContent=t.value;$('ctot').textContent=S.draft.s.reduce((a,b)=>a+b,0)}});
 document.addEventListener('change',e=>{const t=e.target,m={uni:'uni',tier:'tier',sort:'sort'};
@@ -663,7 +763,7 @@ async function fetchRealPortraits(){
 
 function start(d){if(d&&typeof d==='object')for(const k in S){const v=d[k];if(k==='draft'){if(v&&Array.isArray(v.s)&&v.s.length===8)S.draft={name:String(v.name||''),from:String(v.from||''),tier:Math.min(5,Math.max(1,v.tier|0))||1,s:v.s.map(x=>Math.min(5,Math.max(0,+x||0)))}}
   else if(Array.isArray(S[k])){if(Array.isArray(v))S[k]=v.map(String)}else if(typeof v===typeof S[k])S[k]=v}
- if(!SC[S.sc])S.sc='balanced';if(S.mode!=='ffa')S.mode='team';if(!['beasts','akatsuki','nations','timeline'].includes(S.arch))S.arch='beasts';
+ if(!SC[S.sc])S.sc='balanced';if(S.mode!=='ffa')S.mode='team';if(!ARCH.some(a=>a[0]===S.arch))S.arch='beasts';if(!EPS[S.show])S.show='naruto';if(S.epf&&!ETYPE[S.epf])S.epf='';
  S.beast=Math.min(8,Math.max(0,S.beast|0));S.nation=Math.min(4,Math.max(0,S.nation|0));S.A=S.A.slice(0,MAXT);S.B=S.B.slice(0,MAXT);S.F=S.F.slice(0,MAXF);
  const h=location.hash.slice(1);if(h)S.view=h;render();fetchNarutoPortraits();fetchComicsPortraits();fetchRealPortraits()}
 

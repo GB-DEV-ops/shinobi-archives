@@ -11,7 +11,23 @@ A who-would-win battle simulator for Naruto shinobi and fighters from outside an
 - **Free-for-all.** Up to eight fighters, everyone for themselves.
 - **Mixed roster.** 59 fighters: shinobi, comic and game heroes, historical warriors and animals.
 - **Create your own.** Add any fighter the roster is missing and rate them yourself.
-- **Archive.** Tailed beasts, the Akatsuki, the five great nations and a story timeline.
+- **Archive.** Nine sections of reference material, listed below.
+
+## The archive
+
+| Section | What is in it |
+| --- | --- |
+| Tailed beasts | All nine beasts, their powers and their hosts |
+| Akatsuki | Members, rings and partners |
+| Nations | The five great nations and their kage, plus thirteen other lands |
+| Eyes & seals | Ten eye powers and six marks and seals |
+| Chakra | The five natures, combined natures, the Eight Gates and the chakra network |
+| Episodes | Canon, mixed and filler ranges for all 1,013 episodes, with an episode lookup |
+| Books | Manga, light novels and databooks |
+| Games | The main console and mobile releases |
+| Timeline | 33 events in story order |
+
+Episode types follow [animefillerlist.com](https://www.animefillerlist.com/). The books, games, timeline and lore entries were written from memory, so check dates and chapter references before relying on them.
 
 ## How a fight is decided
 
